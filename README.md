@@ -14,4 +14,4 @@ Abra `index.html` no navegador ou sirva a pasta raiz com qualquer servidor HTTP 
 
 ## Estado
 
-Em desenvolvimento. A página inicial, galeria separada e página de produções estão implementadas. O contato usa o WhatsApp informado. As imagens HEIC originais permanecem preservadas; a galeria usa derivados JPEG limitados a 2000 px. Revisar a apresentação em dispositivos antes de publicar.
+Em desenvolvimento. A página inicial, galeria separada e página de produções estão implementadas. O contato usa o WhatsApp informado. As imagens HEIC originais permanecem preservadas; a galeria usa derivados JPEG limitados a 2000 px. A página de produções apresenta links de saída com capas locais estilizadas, sem embeds que falham em prévias sem origem HTTP. Revisar a apresentação em dispositivos antes de publicar.
