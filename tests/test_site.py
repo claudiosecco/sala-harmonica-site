@@ -47,7 +47,7 @@ class SiteSmokeTests(unittest.TestCase):
     def test_productions_and_whatsapp_contact_are_linked(self):
         productions = (ROOT / 'producoes.html').read_text(encoding='utf-8')
         home = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn('youtube-nocookie.com/embed/BlbIhRgiBP4', productions)
+        self.assertIn('youtube-nocookie.com/embed/bwGd4E0EJrs', productions)
         self.assertIn('videoseries?list=OLAK5uy_nSF4VIz-_eiFTXW-rjEF7U6ByE-bJES9U', productions)
         self.assertIn('https://www.instagram.com/reel/DdSGUNQBOwA/', productions)
         self.assertIn('https://wa.me/5579981717692', home)
