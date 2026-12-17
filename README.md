@@ -14,4 +14,4 @@ Abra `index.html` no navegador ou sirva a pasta raiz com qualquer servidor HTTP 
 
 ## Estado
 
-Em desenvolvimento. A página inicial e sua navegação são a primeira entrega visual. Portfólio real, canal de contato confirmado, validação editorial das fotos e revisão em dispositivos precisam ser concluídos antes da publicação.
+Em desenvolvimento. A página inicial, galeria separada e página de produções estão implementadas. O contato usa o WhatsApp informado. As imagens HEIC originais permanecem preservadas; a galeria usa derivados JPEG limitados a 2000 px. Revisar a apresentação em dispositivos antes de publicar.

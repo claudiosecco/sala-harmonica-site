@@ -11,11 +11,14 @@ class SiteParser(HTMLParser):
         self.ids = set()
         self.local_files = []
         self.fragments = []
+        self.images = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if attrs.get('id'):
             self.ids.add(attrs['id'])
+        if tag == 'img':
+            self.images += 1
         for key in ('src', 'href'):
             value = attrs.get(key, '')
             if value.startswith('#'):
@@ -24,25 +27,30 @@ class SiteParser(HTMLParser):
                 self.local_files.append(unquote(value.split('#', 1)[0]))
 
 class SiteSmokeTests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.parser = SiteParser()
-        cls.parser.feed((ROOT / 'index.html').read_text(encoding='utf-8'))
+    def test_all_pages_resolve_local_files_and_fragments(self):
+        pages = [ROOT / name for name in ('index.html', 'galeria.html', 'producoes.html')]
+        for page in pages:
+            parser = SiteParser()
+            parser.feed(page.read_text(encoding='utf-8'))
+            for relative in parser.local_files:
+                with self.subTest(page=page.name, path=relative):
+                    self.assertTrue((ROOT / relative).is_file(), f'Missing local reference: {relative}')
+            self.assertTrue(set(parser.fragments).issubset(parser.ids), page.name)
 
-    def test_local_assets_and_stylesheet_exist(self):
-        self.assertGreater(len(self.parser.local_files), 0)
-        for relative in self.parser.local_files:
-            with self.subTest(path=relative):
-                self.assertTrue((ROOT / relative).is_file(), f'Missing local reference: {relative}')
+    def test_gallery_includes_all_nine_photographs(self):
+        parser = SiteParser()
+        parser.feed((ROOT / 'galeria.html').read_text(encoding='utf-8'))
+        self.assertEqual(parser.images, 11)  # 9 photographs plus header and footer brand marks.
+        for name in ('77E0AE24-FB8D-4A69-97E4-6F23A60FBE7F.JPEG', 'IMG_0282.jpg', 'IMG_0283.jpg', 'IMG_0284.jpg', 'IMG_0286.jpg', 'IMG_0287.jpg', 'IMG_0288.jpg', 'IMG_0289.jpg', 'IMG_0291.jpg'):
+            self.assertIn(name, (ROOT / 'galeria.html').read_text(encoding='utf-8'))
 
-    def test_navigation_fragments_resolve(self):
-        self.assertGreater(len(self.parser.fragments), 0)
-        self.assertTrue(set(self.parser.fragments).issubset(self.parser.ids))
-
-    def test_service_sections_are_present(self):
-        for section in ('estudio', 'servicos', 'trabalhos', 'contato'):
-            with self.subTest(section=section):
-                self.assertIn(section, self.parser.ids)
+    def test_productions_and_whatsapp_contact_are_linked(self):
+        productions = (ROOT / 'producoes.html').read_text(encoding='utf-8')
+        home = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('youtube-nocookie.com/embed/BlbIhRgiBP4', productions)
+        self.assertIn('videoseries?list=OLAK5uy_nSF4VIz-_eiFTXW-rjEF7U6ByE-bJES9U', productions)
+        self.assertIn('https://www.instagram.com/reel/DdSGUNQBOwA/', productions)
+        self.assertIn('https://wa.me/5579981717692', home)
 
 if __name__ == '__main__':
     unittest.main()
