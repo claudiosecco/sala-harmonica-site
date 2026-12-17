@@ -10,8 +10,7 @@ Abra `index.html` no navegador ou sirva a pasta raiz com qualquer servidor HTTP 
 
 - `index.html`, `styles.css`, `script.js`: página, estilos e menu móvel.
 - `assets/`: imagens e derivados usados pelo site; cópias HEIC de origem não ficam neste repositório.
-- A documentação de projeto e o inventário de mídia ficam no Vault, em `code/projects-docs/sala-harmonica-site/`.
 
 ## Estado
 
-Em desenvolvimento. A página inicial, galeria separada e página de produções estão implementadas. O contato usa o WhatsApp informado. As imagens HEIC originais permanecem preservadas; a galeria usa derivados JPEG corrigidos em 4032 × 3024 px. A página de produções apresenta links de saída com capas locais estilizadas, sem embeds que falham em prévias sem origem HTTP. Revisar a apresentação em dispositivos antes de publicar.
+Publicado em `https://salaharmonica.com`, com melhorias em andamento. A página inicial usa `assets/LandingPage-clean.png` como imagem principal, sem indicador de slides porque não há carrossel. A galeria separada e a página de produções estão implementadas. O contato usa o WhatsApp informado. As imagens HEIC originais permanecem preservadas fora do repositório; a galeria usa derivados JPEG corrigidos em 4032 × 3024 px. A página de produções apresenta links de saída com capas locais estilizadas, sem embeds que falham em prévias sem origem HTTP.
