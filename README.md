@@ -9,8 +9,8 @@ Abra `index.html` no navegador ou sirva a pasta raiz com qualquer servidor HTTP 
 ## Estrutura
 
 - `index.html`, `styles.css`, `script.js`: página, estilos e menu móvel.
-- `assets/`: arquivos fornecidos para o projeto; originais mantidos.
-- `planejamento/`: inventário de mídia e pranchas de contato.
+- `assets/`: imagens e derivados usados pelo site; cópias HEIC de origem não ficam neste repositório.
+- A documentação de projeto e o inventário de mídia ficam no Vault, em `code/projects-docs/sala-harmonica-site/`.
 
 ## Estado
 
