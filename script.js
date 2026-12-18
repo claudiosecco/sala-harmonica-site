@@ -13,3 +13,28 @@ navigation?.querySelectorAll('a').forEach((link) => {
     navigation.classList.remove('is-open');
   });
 });
+
+const instagramEmbed = document.querySelector('.instagram-media');
+
+if (instagramEmbed) {
+  const loadInstagramEmbed = () => {
+    const embedScript = document.createElement('script');
+    embedScript.src = 'https://www.instagram.com/embed.js';
+    embedScript.async = true;
+    embedScript.onload = () => window.instgrm?.Embeds?.process();
+    document.head.append(embedScript);
+  };
+
+  if ('IntersectionObserver' in window) {
+    const instagramObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        instagramObserver.disconnect();
+        loadInstagramEmbed();
+      }
+    }, { rootMargin: '300px' });
+
+    instagramObserver.observe(instagramEmbed);
+  } else {
+    loadInstagramEmbed();
+  }
+}

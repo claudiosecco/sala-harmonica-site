@@ -30,3 +30,50 @@
 .site-footer a {
   overflow-wrap: anywhere;
 }
+
+.soundcloud-embed {
+  min-height: 400px;
+}
+
+.youtube-embed {
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+}
+
+.instagram-embed {
+  min-height: 620px;
+  background: #211c17;
+}
+
+.instagram-embed .instagram-media {
+  margin: 1px auto !important;
+  max-width: 540px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+}
+
+.youtube-playlist-embed {
+  min-height: 390px;
+}
+
+.production-list,
+.production-card,
+.production-embed,
+.production-copy {
+  min-width: 0;
+}
+
+.production-embed {
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .production-card {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+  }
+
+  .production-copy {
+    padding: 24px 20px;
+  }
+}
