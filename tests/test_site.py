@@ -44,14 +44,17 @@ class SiteSmokeTests(unittest.TestCase):
         for name in ('77E0AE24-FB8D-4A69-97E4-6F23A60FBE7F.JPEG', 'IMG_0282.jpg', 'IMG_0283.jpg', 'IMG_0284.jpg', 'IMG_0286.jpg', 'IMG_0287.jpg', 'IMG_0288.jpg', 'IMG_0289.jpg', 'IMG_0291.jpg'):
             self.assertIn(name, (ROOT / 'galeria.html').read_text(encoding='utf-8'))
 
-    def test_productions_and_whatsapp_contact_are_linked(self):
+    def test_productions_and_contact_methods_are_linked(self):
         productions = (ROOT / 'producoes.html').read_text(encoding='utf-8')
         home = (ROOT / 'index.html').read_text(encoding='utf-8')
+        gallery = (ROOT / 'galeria.html').read_text(encoding='utf-8')
         self.assertIn('https://www.youtube.com/watch?v=bwGd4E0EJrs', productions)
         self.assertNotIn('<iframe', productions)
         self.assertIn('https://music.youtube.com/playlist?list=OLAK5uy_nSF4VIz-_eiFTXW-rjEF7U6ByE-bJES9U', productions)
         self.assertIn('https://www.instagram.com/reel/DdSGUNQBOwA/', productions)
         self.assertIn('https://wa.me/5579981717692', home)
+        for page in (home, gallery, productions):
+            self.assertIn('mailto:claudio@salaharmonica.com.br', page)
 
 if __name__ == '__main__':
     unittest.main()

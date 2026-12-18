@@ -16,3 +16,17 @@
   aspect-ratio: auto;
   object-fit: contain;
 }
+
+.contact-email {
+  font-size: 13px;
+}
+
+.contact-email a {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer a {
+  overflow-wrap: anywhere;
+}
